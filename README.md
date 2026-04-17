@@ -141,20 +141,30 @@ cp .env.example .env
 ```
 
 ### **4. Run Application**
-```bash
-# Terminal 1: Start API Backend
-cd src/api
-python main.py
 
-# Terminal 2: Start Frontend
-cd frontend
-streamlit run app.py
+**Option A: Automated (Recommended)** - Single command starts everything:
+```bash
+python run.py
+```
+> This starts both backend and frontend automatically!
+
+**Option B: Manual** - Start services separately in different terminals:
+
+```bash
+# Terminal 1: Start API Backend from project root
+python -m uvicorn src.api.main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+```bash
+# Terminal 2: Start Frontend from project root
+streamlit run frontend/app.py
 ```
 
 ### **5. Access Application**
-- **Frontend**: http://localhost:8501
+- **Frontend Dashboard**: http://localhost:8501
+- **Backend API**: http://localhost:8000
 - **API Documentation**: http://localhost:8000/docs
-- **Health Check**: http://localhost:8000
+- **Health Check**: http://localhost:8000/
 
 ## 🐳 **Docker Deployment**
 

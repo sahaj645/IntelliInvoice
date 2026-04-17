@@ -59,4 +59,3 @@ node_modules/
 # Google Cloud
 service-account*.json
 gcp-key*.json
-invoice-processor-key.json
